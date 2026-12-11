@@ -9,10 +9,16 @@
     {% endfor %}
   </nav>
 
-  {# On the home page the photo is shown larger next to your name instead. #}
-  {% if request.endpoint != "main.home" %}
-  <a class="nav__photo" href="{{ url_for('main.home') }}" title="{{ profile.name }}">
-    <img src="{{ photo_url }}" alt="{{ profile.name }}" width="32" height="32" decoding="async">
-  </a>
-  {% endif %}
+  <div class="nav__end">
+    {# On the home page the photo is shown larger next to your name instead. #}
+    {% if request.endpoint != "main.home" %}
+    <a class="nav__photo" href="{{ url_for('main.home') }}" title="{{ profile.name }}">
+      <img src="{{ photo_url }}" alt="{{ profile.name }}" width="32" height="32" decoding="async">
+    </a>
+    {% endif %}
+    <button class="theme-toggle" type="button" data-theme-toggle
+            aria-label="Night mode" aria-pressed="true" title="Switch to day mode">
+      {{ icon("sun", 18) }}{{ icon("moon", 18) }}
+    </button>
+  </div>
 </header>

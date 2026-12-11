@@ -1,6 +1,30 @@
+// Night/day button in the top bar (every page).
 // Publications page: show/hide the Abstract and BibTeX panels, copy BibTeX.
 (function () {
   "use strict";
+
+  var root = document.documentElement;
+
+  function isDark() {
+    return root.getAttribute("data-theme") !== "light";
+  }
+
+  function syncThemeButtons() {
+    var dark = isDark();
+    var buttons = document.querySelectorAll("[data-theme-toggle]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", String(dark));
+      buttons[i].title = dark ? "Switch to day mode" : "Switch to night mode";
+    }
+  }
+
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("theme", theme); } catch (e) { /* private mode */ }
+    syncThemeButtons();
+  }
+
+  syncThemeButtons();
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -21,6 +45,11 @@
   }
 
   document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-theme-toggle]")) {
+      setTheme(isDark() ? "light" : "dark");
+      return;
+    }
+
     var toggle = event.target.closest("[data-toggle]");
     if (toggle) {
       var panel = document.getElementById(toggle.getAttribute("data-toggle"));

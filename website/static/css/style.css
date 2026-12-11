@@ -1,9 +1,36 @@
 /* ==========================================================================
-   Site stylesheet: one column, one typeface, black and white with wine accents.
+   Site stylesheet: one column, one typeface, wine accents, night and day themes.
    Change colors, font and width in the variables below.
    ========================================================================== */
 
+/* Night theme (the default). */
 :root {
+  color-scheme: dark;
+
+  --bg: #141316;
+  --text: #e7e5e9;
+  --muted: #a5a3ab;
+  --faint: #8a8891;
+  --line: #2a292e;
+  --code-bg: #1d1c20;
+
+  /* Wine accent: top bar, icons, section labels, links on hover.
+     On the dark background the wine is lighter so it stays readable. */
+  --accent: #d47c94;
+  --accent-strong: #e8a5b6;
+  --accent-line: #5e2f3d;   /* underlines, borders, rings */
+  --accent-soft: #241a1f;   /* hover backgrounds */
+  --band: #8f2c49;          /* thin band across the top */
+  --selection: #5a2638;
+
+  --alert-bg: #2a2417;
+  --alert-line: #574722;
+}
+
+/* Day theme: chosen with the sun/moon button in the top bar. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
   --bg: #ffffff;
   --text: #1c1c1f;
   --muted: #62626a;
@@ -11,13 +38,19 @@
   --line: #ebebee;
   --code-bg: #f6f6f7;
 
-  /* Wine accent: top bar, icons, section labels, links on hover. */
   --accent: #7a1f3a;
   --accent-strong: #5c1529;
-  --accent-line: #e5c7d0;   /* underlines, borders, rings */
-  --accent-soft: #faf3f5;   /* hover backgrounds */
+  --accent-line: #e5c7d0;
+  --accent-soft: #faf3f5;
+  --band: #7a1f3a;
+  --selection: #f1dbe2;
 
-  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --alert-bg: #fdf8ee;
+  --alert-line: #f0dcb8;
+}
+
+:root {
+  --font:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --width: 760px;   /* width of the text column */
@@ -45,7 +78,7 @@ body::before {
   content: "";
   display: block;
   height: 3px;
-  background: var(--accent);
+  background: var(--band);
 }
 
 h1, h2, h3, p, ul, ol, pre { margin: 0; }
@@ -76,7 +109,7 @@ button {
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-::selection { background: #f1dbe2; }
+::selection { background: var(--selection); }
 
 .skip-link {
   position: absolute;
@@ -144,6 +177,8 @@ main { flex: 1; padding: 56px 0 96px; }
   background: var(--accent);
 }
 
+.nav__end { display: flex; align-items: center; gap: 14px; }
+
 .nav__photo { flex: none; border-radius: 50%; }
 .nav__photo img {
   width: 32px;
@@ -155,6 +190,22 @@ main { flex: 1; padding: 56px 0 96px; }
   transition: box-shadow 0.15s;
 }
 .nav__photo:hover img { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent); }
+
+/* Night/day button: shows the sun at night and the moon by day. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--accent);
+  transition: color 0.15s, background-color 0.15s;
+}
+.theme-toggle:hover { color: var(--accent-strong); background: var(--accent-soft); }
+:root[data-theme="light"] .theme-toggle .icon[data-icon="sun"],
+:root:not([data-theme="light"]) .theme-toggle .icon[data-icon="moon"] { display: none; }
 
 /* --- Page titles -------------------------------------------------------- */
 
@@ -417,9 +468,9 @@ main { flex: 1; padding: 56px 0 96px; }
 .alert {
   margin-top: 16px;
   padding: 14px 16px;
-  border: 1px solid #f0dcb8;
+  border: 1px solid var(--alert-line);
   border-radius: 6px;
-  background: #fdf8ee;
+  background: var(--alert-bg);
   font-size: 14px;
 }
 

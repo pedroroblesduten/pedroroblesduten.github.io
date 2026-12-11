@@ -148,3 +148,10 @@ Os posts atuais são **exemplos**: apague-os quando publicar os seus.
 Cores, fonte e largura da coluna ficam nas variáveis no início de
 `website/static/css/style.css`. Os títulos e as frases de introdução das páginas
 Paper a Day e Essays ficam em `website/routes/posts.py`.
+
+O site abre no **modo noturno**. O botão de sol/lua no canto direito da barra
+superior troca para o modo diurno, e o navegador do visitante lembra a escolha.
+No `style.css`, as cores do modo noturno ficam em `:root` e as do diurno em
+`:root[data-theme="light"]`. Para o site abrir no modo diurno, troque
+`data-theme="dark"` por `data-theme="light"` na tag `<html>` de
+`website/templates/base.html`.

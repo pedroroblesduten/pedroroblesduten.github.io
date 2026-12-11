@@ -1,8 +1,12 @@
 <!doctype html>
-<html lang="en">
+{# Night theme by default. The button in the top bar switches to the day theme. #}
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  {# Apply the visitor's saved choice before the page is drawn, so it never flashes. #}
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
   <title>{% block title %}{{ profile.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ profile.description }}{% endblock %}">
   <meta name="author" content="{{ profile.name }}">
@@ -16,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="{{ asset_url('css/style.css') }}">
+  <script src="{{ asset_url('js/site.js') }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
