@@ -7,6 +7,7 @@
 # ════════════════════════════════════════════════════════════════════════
 
 name: Your Name
+initials: PR                                       # letras do ícone na aba do navegador
 role: Ph.D. Candidate in Computer Science          # linha logo abaixo do nome
 affiliation: University Name
 affiliation_url: https://www.example.edu

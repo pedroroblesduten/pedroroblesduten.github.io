@@ -39,9 +39,13 @@ class Profile:
     links: dict[str, str] = field(default_factory=dict)
     author_names: list[str] = field(default_factory=list)
     description: str = ""
+    icon_letters: str = ""   # "initials" in profile.yaml: letters of the browser-tab icon
 
     @property
     def initials(self) -> str:
+        """Letters of the browser-tab icon: "initials" from profile.yaml, or taken from the name."""
+        if self.icon_letters:
+            return self.icon_letters[:3]
         words = [w for w in self.name.replace("-", " ").split() if w[:1].isalpha()]
         if not words:
             return "·"
@@ -80,4 +84,5 @@ def get_profile() -> Profile:
         links={str(k).strip().lower(): text(v) for k, v in raw_links.items() if text(v)},
         author_names=author_names,
         description=text(raw.get("description")) or f"Personal website of {name}.",
+        icon_letters=text(raw.get("initials")),
     )

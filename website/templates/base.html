@@ -14,7 +14,7 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ self.description() }}">
   <meta property="og:image" content="{{ request.host_url.rstrip('/') ~ photo_url }}">
-  <link rel="icon" href="{{ url_for('meta.favicon') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('meta.favicon', v=profile.initials) }}" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

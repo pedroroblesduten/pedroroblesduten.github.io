@@ -11,8 +11,8 @@ bp = Blueprint("meta", __name__)
 
 _FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="14" fill="#7a1f3a"/>
-<text x="32" y="42" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-      font-weight="600" font-size="{size}" fill="#ffffff">{initials}</text>
+<text x="32" y="{y}" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-weight="700" font-size="{size}" fill="#ffffff">{initials}</text>
 </svg>"""
 
 _PAGES = ("main.home", "main.publications", "main.cv", "main.games")
@@ -24,7 +24,8 @@ def favicon():
         initials = get_profile().initials
     except ContentError:
         initials = "·"
-    svg = _FAVICON.format(initials=escape(initials), size=30 if len(initials) > 1 else 36)
+    size = {1: 38, 2: 34}.get(len(initials), 24)  # as large as fits, to read well in a browser tab
+    svg = _FAVICON.format(initials=escape(initials), size=size, y=round(32 + 0.36 * size))  # capitals centered
     return Response(svg, mimetype="image/svg+xml")
 
 
