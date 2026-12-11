@@ -138,7 +138,7 @@ Os posts atuais são **exemplos**: apague-os quando publicar os seus.
 
 - **Barra superior**: ícones de Home, Publications, Paper a Day e Essays, com sua foto no canto direito
 - **Home**: nome, cargo, foto, bio, interesses, e-mail e caixas com ícone para CV, Google Scholar, GitHub e LinkedIn
-- **Publications**: lista por ano, com links (PDF, arXiv, código…), resumo e BibTeX com botão de copiar; seu nome em destaque na lista de autores (`author_names` em `profile.yaml`)
+- **Publications**: lista por ano, com links (PDF, arXiv, código…), resumo e BibTeX com botão de copiar; seu nome em destaque na lista de autores (`author_names` em `profile.yaml`). No topo há uma fileira de caixinhas: **All** (o padrão, mostra tudo) e uma para cada ano. Cada ano tem sua página (por exemplo `/publications/2025/`), criada sozinha a partir do campo `year`
 - **Paper a Day**: um artigo lido por dia, com resumo e análise. A navegação é por calendário: os anos ficam numa coluna à esquerda e os 12 meses ao lado. Cada mês tem sua página (por exemplo `/paper-a-day/2027/01/`), com a lista dos artigos daquele mês. Meses sem artigos aparecem apagados, e `/paper-a-day/` abre no mês mais recente. Cada post tem sua página, com links para o anterior e o próximo. Tudo isso é gerado sozinho a partir da data de cada arquivo
 - **Essays**: ensaios e textos de opinião, agrupados por ano
 - **CV** (pela caixa "CV" da Home): o PDF embutido, com links para abrir e baixar (no celular aparecem só os links)

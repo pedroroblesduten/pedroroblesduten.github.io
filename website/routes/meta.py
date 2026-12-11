@@ -4,7 +4,7 @@ from __future__ import annotations
 from flask import Blueprint, Response, redirect, url_for
 from markupsafe import escape
 
-from ..content import ContentError, get_posts, get_profile, posts_by_month
+from ..content import ContentError, get_posts, get_profile, get_publications, posts_by_month
 from .posts import SECTIONS
 
 bp = Blueprint("meta", __name__)
@@ -42,6 +42,8 @@ def robots():
 @bp.get("/sitemap.xml")
 def sitemap():
     locations = [url_for(endpoint, _external=True) for endpoint in _PAGES]
+    years = sorted({pub.year for pub in get_publications() if pub.year}, reverse=True)
+    locations += [url_for("main.publications_year", year=year, _external=True) for year in years]
     for section in SECTIONS:
         posts = get_posts(section.folder)
         locations.append(url_for(section.list_endpoint, _external=True))

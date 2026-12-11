@@ -1,11 +1,22 @@
 {% extends "base.html" %}
 {% from "macros/publication.html" import publication with context %}
+{% from "macros/tile.html" import tile %}
 
-{% block title %}Publications · {{ profile.name }}{% endblock %}
+{% block title %}{% if year %}{{ year }} · {% endif %}Publications · {{ profile.name }}{% endblock %}
 {% block description %}Publications by {{ profile.name }}.{% endblock %}
 
 {% block content %}
 <h1 class="page-title">Publications</h1>
+
+{% if tiles %}
+<nav aria-label="Publications by year">
+  <ul class="tiles">
+    {% for box in tiles %}
+    <li>{{ tile(box) }}</li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
 
 {% for year, pubs in groups %}
 <section class="group">

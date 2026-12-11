@@ -1,16 +1,8 @@
 {% extends "base.html" %}
+{% from "macros/tile.html" import tile %}
 
 {% block title %}{% if month_label %}{{ month_label }} · {% endif %}{{ section.title }} · {{ profile.name }}{% endblock %}
 {% block description %}{{ section.intro }}{% endblock %}
-
-{% macro calendar_box(box, current) -%}
-{% if box.url -%}
-<a class="cal__box{% if box.selected %} is-selected{% endif %}" href="{{ box.url }}" title="{{ box.title }}"
-   {%- if box.selected %} aria-current="{{ current }}"{% endif %}>{{ box.label }}</a>
-{%- else -%}
-<span class="cal__box is-empty" title="{{ box.title }}: no papers">{{ box.label }}</span>
-{%- endif %}
-{%- endmacro %}
 
 {% block content %}
 <h1 class="page-title">{{ section.title }}</h1>
@@ -20,12 +12,12 @@
 <nav class="cal" aria-label="Browse by month">
   <ul class="cal__years">
     {% for box in calendar.years %}
-    <li>{{ calendar_box(box, "true") }}</li>
+    <li>{{ tile(box, "true") }}</li>
     {% endfor %}
   </ul>
   <ul class="cal__months">
     {% for box in calendar.months %}
-    <li>{{ calendar_box(box, "page") }}</li>
+    <li>{{ tile(box) }}</li>
     {% endfor %}
   </ul>
 </nav>

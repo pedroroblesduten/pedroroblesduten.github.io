@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from flask import Blueprint, abort, render_template, url_for
 
 from ..content import MONTHS, Post, get_posts, group_posts, posts_by_month
+from ..navigation import Tile
 
 bp = Blueprint("posts", __name__)
 
@@ -52,17 +53,9 @@ SECTIONS = (PAPER_A_DAY, ESSAYS)
 
 
 @dataclass(frozen=True)
-class CalendarBox:
-    label: str             # "2026" or "Dec"
-    url: str | None        # None when nothing was posted then
-    selected: bool = False
-    title: str = ""        # tooltip, e.g. "December 2026"
-
-
-@dataclass(frozen=True)
 class Calendar:
-    years: list[CalendarBox]
-    months: list[CalendarBox]
+    years: list[Tile]
+    months: list[Tile]
 
 
 def _calendar(section: Section, months: dict[tuple[int, int], list[Post]], year: int, month: int) -> Calendar:
@@ -75,11 +68,11 @@ def _calendar(section: Section, months: dict[tuple[int, int], list[Post]], year:
         latest_month.setdefault(y, m)
 
     years = [
-        CalendarBox(label=str(y), url=month_url(y, m), selected=y == year, title=f"{MONTHS[m - 1]} {y}")
+        Tile(label=str(y), url=month_url(y, m), selected=y == year, title=f"{MONTHS[m - 1]} {y}")
         for y, m in latest_month.items()
     ]
     month_boxes = [
-        CalendarBox(
+        Tile(
             label=MONTHS[m - 1][:3],
             url=month_url(year, m) if (year, m) in months else None,
             selected=m == month,

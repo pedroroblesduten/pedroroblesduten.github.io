@@ -1,0 +1,10 @@
+{# A year/month box (Publications, Paper a Day calendar). `current` is the
+   aria-current value used when the box is selected ("page" or "true"). #}
+{% macro tile(box, current="page") -%}
+{% if box.url -%}
+<a class="tile{% if box.selected %} is-selected{% endif %}" href="{{ box.url }}" title="{{ box.title }}"
+   {%- if box.selected %} aria-current="{{ current }}"{% endif %}>{{ box.label }}</a>
+{%- else -%}
+<span class="tile is-empty" title="{{ box.title }}: nothing yet">{{ box.label }}</span>
+{%- endif %}
+{%- endmacro %}

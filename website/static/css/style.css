@@ -408,8 +408,50 @@ main { flex: 1; padding: 56px 0 96px; }
 .entry__meta { color: var(--muted); font-size: 15px; line-height: 1.6; }
 .entry__summary { margin-top: 2px; color: var(--muted); font-size: 15px; line-height: 1.6; }
 
-/* --- Paper a Day: calendar (years in a column, months beside them) -------- */
+/* --- Year/month boxes (Publications, Paper a Day) ------------------------- */
 
+.tile {
+  display: block;
+  padding: 7px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.tile:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.tile.is-selected,
+.tile.is-selected:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+/* Nothing there yet (e.g. a month with no papers): quiet and not clickable. */
+.tile.is-empty {
+  color: var(--faint);
+  border-color: transparent;
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+/* Publications: one row of year boxes. */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.tiles .tile { min-width: 64px; padding-left: 14px; padding-right: 14px; }
+
+/* Paper a Day: calendar (years in a column, months beside them). */
 .cal {
   display: grid;
   grid-template-columns: 72px 1fr;
@@ -430,38 +472,6 @@ main { flex: 1; padding: 56px 0 96px; }
   grid-template-columns: repeat(6, 1fr);
   gap: 8px;
   align-content: start;
-}
-
-.cal__box {
-  display: block;
-  padding: 7px 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
-  text-decoration: none;
-  font-variant-numeric: tabular-nums;
-}
-a.cal__box:hover {
-  color: var(--accent-strong);
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
-}
-.cal__box.is-selected,
-.cal__box.is-selected:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-/* Months with no papers: visible, but quiet and not clickable. */
-.cal__box.is-empty {
-  color: var(--faint);
-  border-color: transparent;
-  font-weight: 400;
-  opacity: 0.6;
 }
 
 /* --- Paper a Day / Essays: single post -------------------------------------- */
