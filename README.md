@@ -87,7 +87,7 @@ site/
     ├── content/                leitura dos YAML, dos posts e dos arquivos
     ├── routes/                 páginas, posts, arquivos, favicon/sitemap, erros
     ├── templates/              HTML (Jinja2)
-    └── static/                 style.css, site.js, avatar padrão
+    └── static/                 style.css, site.js, o jogo (js/games/), avatar padrão
 ```
 
 ## Atualizando o conteúdo
@@ -136,11 +136,12 @@ Os posts atuais são **exemplos**: apague-os quando publicar os seus.
 
 ## Páginas
 
-- **Barra superior**: ícones de Home, Publications, Paper a Day e Essays, com sua foto no canto direito
+- **Barra superior**: ícones de Home, Publications, Paper a Day, Essays e Games, com sua foto no canto direito
 - **Home**: nome, cargo, foto, bio, interesses, e-mail e caixas com ícone para CV, Google Scholar, GitHub e LinkedIn
 - **Publications**: lista por ano; cada artigo tem só **Read the paper**, **Abstract** e **BibTeX** (com botão de copiar); seu nome em destaque na lista de autores (`author_names` em `profile.yaml`). No topo há uma fileira de caixinhas: **All** (o padrão, mostra tudo) e uma para cada ano. Cada ano tem sua página (por exemplo `/publications/2025/`), criada sozinha a partir do campo `year`
 - **Paper a Day**: um artigo lido por dia, com resumo e análise. A navegação é por calendário: os anos ficam numa coluna à esquerda e os 12 meses ao lado. Cada mês tem sua página (por exemplo `/paper-a-day/2027/01/`), com a lista dos artigos daquele mês. Meses sem artigos aparecem apagados, e `/paper-a-day/` abre no mês mais recente. Cada post tem sua página, com links para o anterior e o próximo. Tudo isso é gerado sozinho a partir da data de cada arquivo
 - **Essays**: ensaios e textos de opinião, agrupados por ano
+- **Games**: um jogo simples para jogar no navegador, o **Rebound** (raquete e bola: quebre todos os blocos). Usa as cores do site e segue o modo noturno/diurno. O recorde fica salvo só no navegador do visitante. O código do jogo está em `website/static/js/games/rebound.js`; no topo do arquivo dá para ajustar velocidade, vidas e o desenho de cada fase
 - **CV** (pela caixa "CV" da Home): o PDF embutido, com links para abrir e baixar (no celular aparecem só os links)
 
 ## Personalização visual

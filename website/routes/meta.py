@@ -15,7 +15,7 @@ _FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
       font-weight="600" font-size="{size}" fill="#ffffff">{initials}</text>
 </svg>"""
 
-_PAGES = ("main.home", "main.publications", "main.cv")
+_PAGES = ("main.home", "main.publications", "main.cv", "main.games")
 
 
 @bp.get("/favicon.svg")

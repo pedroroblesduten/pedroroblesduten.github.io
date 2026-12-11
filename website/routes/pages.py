@@ -1,4 +1,4 @@
-"""Site pages: home, publications and CV."""
+"""Site pages: home, publications, CV and games."""
 from __future__ import annotations
 
 from flask import Blueprint, abort, render_template, url_for
@@ -49,3 +49,8 @@ def _render_publications(year: int | None = None):
 @bp.get("/cv/")
 def cv():
     return render_template("pages/cv.html")
+
+
+@bp.get("/games/")
+def games():
+    return render_template("pages/games.html")

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Games · {{ profile.name }}{% endblock %}
+{% block description %}A small game to play in the browser.{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Games</h1>
+
+<div class="game" data-game>
+  <div class="game__hud">
+    <span>Level <b data-level>1</b></span>
+    <span>Score <b data-score>0</b></span>
+    <span>Best <b data-best>0</b></span>
+    <span class="game__lives" data-lives role="img" aria-label="3 lives left"></span>
+  </div>
+
+  <div class="game__stage">
+    <canvas class="game__canvas" width="720" height="480" role="img"
+            aria-label="Rebound: move the paddle to keep the ball in play and break all the bricks"></canvas>
+    <div class="game__overlay" data-overlay>
+      <p class="game__title" data-title>Rebound</p>
+      <p class="game__hint" data-hint></p>
+    </div>
+  </div>
+
+  <p class="game__help">
+    <span class="game__help-keys">&larr; &rarr; or mouse to move · Space or click to launch · Space to pause</span>
+    <span class="game__help-touch">Drag to move · Tap to launch</span>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ asset_url('js/games/rebound.js') }}" defer></script>{% endblock %}

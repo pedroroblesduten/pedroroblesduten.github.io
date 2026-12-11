@@ -1,4 +1,4 @@
-"""Top navigation bar: Home, Publications, Paper a Day and Essays."""
+"""Top navigation bar: Home, Publications, Paper a Day, Essays and Games."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -35,4 +35,5 @@ NAV_ITEMS = (
     NavItem("Publications", "book-open", ("main.publications", "main.publications_year")),
     NavItem("Paper a Day", "calendar-days", ("posts.paper_a_day", "posts.paper_month", "posts.paper")),
     NavItem("Essays", "pen-line", ("posts.essays", "posts.essay")),
+    NavItem("Games", "gamepad", ("main.games",)),
 )
