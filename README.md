@@ -98,7 +98,7 @@ Todos os arquivos atuais são **placeholders**: substitua pelos seus.
 |-----------------|-----------|
 | **Foto**        | Substitua `content/files/photo.jpg` (aceita `.jpg`, `.png`, `.webp`, `.avif`, `.svg`, com o nome `photo` ou `foto`). Ela aparece recortada em círculo, então uma foto quadrada e centrada no rosto fica melhor. |
 | **CV**          | Substitua `content/files/cv.pdf`. A página /cv mostra o PDF embutido, a data de atualização e o link de download. |
-| **Publicações** | Edite `publications.yaml`. PDFs locais vão em `content/files/papers/` (ou use links externos). O BibTeX é gerado automaticamente se você não informar um. |
+| **Publicações** | Edite `publications.yaml`. Cada artigo tem um único `link`: uma URL (arXiv, revista…) ou um PDF em `content/files/papers/`. O BibTeX é gerado automaticamente se você não informar um. |
 | **Textos**      | `profile.yaml` (nome, cargo, bio, interesses, e-mail). A bio aceita Markdown: `**negrito**`, `*itálico*`, `[link](https://…)`. |
 | **Links**       | Em `profile.yaml`, seção `links`: cada item vira uma caixa com ícone na página inicial (Google Scholar, GitHub, LinkedIn, ORCID…). Apague a linha para remover a caixa. |
 
@@ -138,7 +138,7 @@ Os posts atuais são **exemplos**: apague-os quando publicar os seus.
 
 - **Barra superior**: ícones de Home, Publications, Paper a Day e Essays, com sua foto no canto direito
 - **Home**: nome, cargo, foto, bio, interesses, e-mail e caixas com ícone para CV, Google Scholar, GitHub e LinkedIn
-- **Publications**: lista por ano, com links (PDF, arXiv, código…), resumo e BibTeX com botão de copiar; seu nome em destaque na lista de autores (`author_names` em `profile.yaml`). No topo há uma fileira de caixinhas: **All** (o padrão, mostra tudo) e uma para cada ano. Cada ano tem sua página (por exemplo `/publications/2025/`), criada sozinha a partir do campo `year`
+- **Publications**: lista por ano; cada artigo tem só **Link**, **Abstract** e **BibTeX** (com botão de copiar); seu nome em destaque na lista de autores (`author_names` em `profile.yaml`). No topo há uma fileira de caixinhas: **All** (o padrão, mostra tudo) e uma para cada ano. Cada ano tem sua página (por exemplo `/publications/2025/`), criada sozinha a partir do campo `year`
 - **Paper a Day**: um artigo lido por dia, com resumo e análise. A navegação é por calendário: os anos ficam numa coluna à esquerda e os 12 meses ao lado. Cada mês tem sua página (por exemplo `/paper-a-day/2027/01/`), com a lista dos artigos daquele mês. Meses sem artigos aparecem apagados, e `/paper-a-day/` abre no mês mais recente. Cada post tem sua página, com links para o anterior e o próximo. Tudo isso é gerado sozinho a partir da data de cada arquivo
 - **Essays**: ensaios e textos de opinião, agrupados por ano
 - **CV** (pela caixa "CV" da Home): o PDF embutido, com links para abrir e baixar (no celular aparecem só os links)

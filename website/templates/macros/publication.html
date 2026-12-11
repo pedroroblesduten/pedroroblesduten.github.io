@@ -2,8 +2,8 @@
 {% macro publication(pub) %}
 <li class="pub" id="{{ pub.id }}">
   <h3 class="pub__title">
-    {% if pub.primary_url %}
-    <a href="{{ pub.primary_url }}" target="_blank" rel="noopener">{{ pub.title }}</a>
+    {% if pub.link %}
+    <a href="{{ pub.link }}" target="_blank" rel="noopener">{{ pub.title }}</a>
     {% else %}{{ pub.title }}{% endif %}
   </h3>
   <p class="pub__authors">{{ pub.authors | authors(profile.author_names) }}</p>
@@ -16,9 +16,9 @@
   {% endif %}
 
   <p class="pub__links">
-    {% for link in pub.links %}
-    <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
-    {% endfor %}
+    {% if pub.link %}
+    <a href="{{ pub.link }}" target="_blank" rel="noopener">Link</a>
+    {% endif %}
     {% if pub.abstract %}
     <button type="button" data-toggle="abs-{{ pub.id }}" aria-expanded="false" aria-controls="abs-{{ pub.id }}">Abstract</button>
     {% endif %}

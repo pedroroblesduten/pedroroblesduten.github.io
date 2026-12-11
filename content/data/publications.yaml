@@ -10,9 +10,10 @@
 #               (usado apenas para gerar o BibTeX)
 #    award      opcional: "Oral", "Spotlight", "Best Paper Award"...
 #    note       opcional: observação curta, ex.: "* Equal contribution"
-#    abstract   opcional: resumo (link "Abstract")
-#    links      pdf, arxiv, openreview, doi, code, project, slides, poster,
-#               video, blog, data → URL completa OU arquivo em content/files/
+#    link       opcional: o link do artigo (arXiv, PDF, página da revista...).
+#               URL completa OU arquivo em content/files/, ex.: papers/meu-artigo.pdf
+#               Aparece como "Link" e também no título.
+#    abstract   opcional: resumo (botão "Abstract")
 #    bibtex     opcional: se omitido, o BibTeX é gerado automaticamente
 # ════════════════════════════════════════════════════════════════════════
 
@@ -27,10 +28,7 @@
     train. We introduce learned routing priors that regularize expert assignment and
     improve both training stability and downstream accuracy across language and vision
     benchmarks.
-  links:
-    pdf: papers/placeholder-paper.pdf
-    arxiv: https://arxiv.org/
-    code: https://github.com/
+  link: https://arxiv.org/
 
 - title: "Structured Latent Spaces for Scalable Self-Supervised Representation Learning"
   authors: [Your Name, Coauthor Three, Coauthor One, Senior Author]
@@ -43,10 +41,7 @@
     latent space into interpretable, compositional factors. The resulting
     representations transfer better to downstream tasks while remaining efficient to
     train at scale.
-  links:
-    pdf: papers/placeholder-paper.pdf
-    arxiv: https://arxiv.org/
-    code: https://github.com/
+  link: https://arxiv.org/
 
 - title: "Efficient Long-Context Attention via Learned Low-Rank Kernels"
   authors: [Coauthor One*, Your Name*, Coauthor Four, Senior Author]
@@ -58,10 +53,7 @@
     Placeholder abstract. We approximate softmax attention with learned low-rank
     kernels, reducing the cost of attention from quadratic to linear in sequence length
     while matching the accuracy of full attention on long-context benchmarks.
-  links:
-    pdf: papers/placeholder-paper.pdf
-    openreview: https://openreview.net/
-    code: https://github.com/
+  link: https://openreview.net/
 
 - title: "Diffusion Models as Implicit Priors for Inverse Problems"
   authors: [Your Name, Coauthor Two, Senior Author]
@@ -72,22 +64,18 @@
     Placeholder abstract. We show how pretrained diffusion models can serve as
     plug-and-play priors for a broad family of inverse problems, with guarantees on
     reconstruction quality under mild assumptions.
-  links:
-    pdf: papers/placeholder-paper.pdf
-    arxiv: https://arxiv.org/
+  link: https://arxiv.org/
 
 - title: "On the Calibration of Self-Supervised Vision Transformers"
   authors: [Coauthor Five, Your Name, Senior Author]
   venue: NeurIPS Workshop on Self-Supervised Learning
   year: 2024
   type: workshop
-  links:
-    pdf: papers/placeholder-paper.pdf
+  link: papers/placeholder-paper.pdf
 
 - title: "A Geometric View of Representation Collapse in Contrastive Learning"
   authors: [Your Name, Senior Author]
   venue: arXiv preprint
   year: 2024
   type: preprint
-  links:
-    arxiv: https://arxiv.org/
+  link: https://arxiv.org/

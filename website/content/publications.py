@@ -2,38 +2,14 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from flask import current_app
 
 from .assets import file_url, is_external
 from .bibtex import ENTRY_TYPES, make_bibtex
 from .loader import ContentError, load_data
-from .utils import as_list, humanize, slugify, text
-
-#: Link kinds in display order -> label.
-LINK_LABELS: dict[str, str] = {
-    "pdf": "PDF",
-    "arxiv": "arXiv",
-    "openreview": "OpenReview",
-    "doi": "DOI",
-    "code": "Code",
-    "project": "Project",
-    "slides": "Slides",
-    "poster": "Poster",
-    "video": "Video",
-    "blog": "Blog",
-    "data": "Data",
-}
-
-_PRIMARY_KINDS = ("pdf", "arxiv", "openreview", "doi", "project")
-
-
-@dataclass(frozen=True)
-class PubLink:
-    kind: str
-    label: str
-    url: str
+from .utils import as_list, slugify, text
 
 
 @dataclass
@@ -46,17 +22,8 @@ class Publication:
     award: str = ""
     note: str = ""
     abstract: str = ""
-    links: list[PubLink] = field(default_factory=list)
+    link: str | None = None   # the paper: a URL or a file in content/files/
     bibtex: str = ""
-
-    @property
-    def primary_url(self) -> str | None:
-        """Where the title links to: the paper itself when available."""
-        for kind in _PRIMARY_KINDS:
-            for link in self.links:
-                if link.kind == kind:
-                    return link.url
-        return self.links[0].url if self.links else None
 
 
 def _parse_authors(value: object) -> list[str]:
@@ -70,22 +37,14 @@ def _parse_year(value: object) -> int | None:
     return int(match.group()) if match else None
 
 
-def _parse_links(raw: object, title: str) -> list[PubLink]:
-    if not isinstance(raw, dict):
-        return []
-    links: list[PubLink] = []
-    for kind, target in raw.items():
-        kind, target = str(kind).strip().lower(), text(target)
-        if not target:
-            continue
-        url = file_url(target)
-        if url is None:
-            current_app.logger.warning("Publication %r: link %r points to a missing file", title, kind)
-            continue
-        links.append(PubLink(kind, LINK_LABELS.get(kind, humanize(kind)), url))
-    order = list(LINK_LABELS)
-    links.sort(key=lambda link: order.index(link.kind) if link.kind in order else len(order))
-    return links
+def _parse_link(raw: object, title: str) -> str | None:
+    target = text(raw)
+    if not target:
+        return None
+    url = file_url(target)
+    if url is None:
+        current_app.logger.warning("Publication %r: link points to a missing file: %s", title, target)
+    return url
 
 
 def _parse(entry: dict) -> Publication:
@@ -94,8 +53,7 @@ def _parse(entry: dict) -> Publication:
     year = _parse_year(entry.get("year"))
     venue = text(entry.get("venue"))
     pub_type = text(entry.get("type")).lower()
-    links = _parse_links(entry.get("links"), title)
-    citation_url = next((l.url for l in links if l.kind in ("doi", "arxiv", "project") and is_external(l.url)), None)
+    link = _parse_link(entry.get("link"), title)
 
     return Publication(
         id=text(entry.get("id")) or slugify(title, 48),
@@ -106,14 +64,14 @@ def _parse(entry: dict) -> Publication:
         award=text(entry.get("award")),
         note=text(entry.get("note")),
         abstract=text(entry.get("abstract")),
-        links=links,
+        link=link,
         bibtex=text(entry.get("bibtex")) or make_bibtex(
             title=title,
             authors=authors,
             year=year,
             venue=venue,
             pub_type=pub_type if pub_type in ENTRY_TYPES else "other",
-            url=citation_url,
+            url=link if link and is_external(link) else None,
         ),
     )
 
