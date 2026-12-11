@@ -12,7 +12,7 @@
 #    note       opcional: observação curta, ex.: "* Equal contribution"
 #    link       opcional: o link do artigo (arXiv, PDF, página da revista...).
 #               URL completa OU arquivo em content/files/, ex.: papers/meu-artigo.pdf
-#               Aparece como "Link" e também no título.
+#               Aparece como "Read the paper" e também no título.
 #    abstract   opcional: resumo (botão "Abstract")
 #    bibtex     opcional: se omitido, o BibTeX é gerado automaticamente
 # ════════════════════════════════════════════════════════════════════════
