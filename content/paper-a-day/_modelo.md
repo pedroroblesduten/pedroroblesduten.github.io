@@ -6,7 +6,7 @@
 #  Para publicar um post:
 #    1. copie este arquivo nesta mesma pasta (content/paper-a-day/)
 #    2. renomeie para  AAAA-MM-DD-titulo-curto.md
-#         ex.: 2026-12-12-attention-is-all-you-need.md
+#         ex.: 2027-01-02-attention-is-all-you-need.md
 #    3. preencha o cabeçalho abaixo e escreva o texto em Markdown
 #    4. salve e recarregue a página (F5)
 #

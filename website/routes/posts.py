@@ -4,7 +4,7 @@ Each section lists the Markdown files of one folder in ``content/`` and gives
 every post its own page. The titles and intro lines shown on the site are set here.
 
 Paper a Day is browsed with a calendar: one page per month
-(``/paper-a-day/2026/12/``), with the years in a column and the twelve months
+(``/paper-a-day/2027/01/``), with the years in a column and the twelve months
 beside them. ``/paper-a-day/`` shows the most recent month.
 """
 from __future__ import annotations

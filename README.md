@@ -112,7 +112,7 @@ Cada post é um arquivo Markdown (`.md`) na pasta da página:
 1. Copie o modelo `_modelo.md` da pasta (`content/paper-a-day/` ou `content/essays/`).
    Arquivos que começam com `_` não aparecem no site.
 2. Renomeie para `AAAA-MM-DD-titulo-curto.md`, por exemplo
-   `2026-12-12-attention-is-all-you-need.md`. A data do post vem do nome do arquivo e
+   `2027-01-02-attention-is-all-you-need.md`. A data do post vem do nome do arquivo e
    o endereço da página vem do resto do nome: `/paper-a-day/attention-is-all-you-need`.
 3. Preencha o cabeçalho entre as linhas `---` e escreva o texto em Markdown abaixo dele.
 4. Salve e aperte **F5**. Não precisa reiniciar o servidor.
@@ -139,7 +139,7 @@ Os posts atuais são **exemplos**: apague-os quando publicar os seus.
 - **Barra superior**: ícones de Home, Publications, Paper a Day e Essays, com sua foto no canto direito
 - **Home**: nome, cargo, foto, bio, interesses, e-mail e caixas com ícone para CV, Google Scholar, GitHub e LinkedIn
 - **Publications**: lista por ano, com links (PDF, arXiv, código…), resumo e BibTeX com botão de copiar; seu nome em destaque na lista de autores (`author_names` em `profile.yaml`)
-- **Paper a Day**: um artigo lido por dia, com resumo e análise. A navegação é por calendário: os anos ficam numa coluna à esquerda e os 12 meses ao lado. Cada mês tem sua página (por exemplo `/paper-a-day/2026/12/`), com a lista dos artigos daquele mês. Meses sem artigos aparecem apagados, e `/paper-a-day/` abre no mês mais recente. Cada post tem sua página, com links para o anterior e o próximo. Tudo isso é gerado sozinho a partir da data de cada arquivo
+- **Paper a Day**: um artigo lido por dia, com resumo e análise. A navegação é por calendário: os anos ficam numa coluna à esquerda e os 12 meses ao lado. Cada mês tem sua página (por exemplo `/paper-a-day/2027/01/`), com a lista dos artigos daquele mês. Meses sem artigos aparecem apagados, e `/paper-a-day/` abre no mês mais recente. Cada post tem sua página, com links para o anterior e o próximo. Tudo isso é gerado sozinho a partir da data de cada arquivo
 - **Essays**: ensaios e textos de opinião, agrupados por ano
 - **CV** (pela caixa "CV" da Home): o PDF embutido, com links para abrir e baixar (no celular aparecem só os links)
 
