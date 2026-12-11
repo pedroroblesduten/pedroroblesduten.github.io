@@ -10,7 +10,7 @@ from .posts import SECTIONS
 bp = Blueprint("meta", __name__)
 
 _FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="14" fill="#1c1c1f"/>
+<rect width="64" height="64" rx="14" fill="#7a1f3a"/>
 <text x="32" y="42" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
       font-weight="600" font-size="{size}" fill="#ffffff">{initials}</text>
 </svg>"""
