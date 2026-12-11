@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="intro">
+  <div>
+    <h1 class="intro__name">{{ profile.name }}</h1>
+    {% if profile.role %}<p class="intro__role">{{ profile.role }}</p>{% endif %}
+    {% if profile.affiliation or profile.location %}
+    <p class="intro__place">
+      {% if profile.affiliation_url and profile.affiliation %}
+      <a href="{{ profile.affiliation_url }}" target="_blank" rel="noopener">{{ profile.affiliation }}</a>
+      {%- else %}{{ profile.affiliation }}{% endif %}
+      {%- if profile.affiliation and profile.location %}, {% endif %}{{ profile.location }}
+    </p>
+    {% endif %}
+  </div>
+  <img class="intro__photo" src="{{ photo_url }}" alt="Photo of {{ profile.name }}"
+       width="128" height="128" fetchpriority="high" decoding="async">
+</section>
+
+{% if profile.bio %}
+<div class="prose">{{ profile.bio | markdown }}</div>
+{% endif %}
+
+{% if profile.interests %}
+<p class="interests"><span>Interests</span>{{ profile.interests | join(", ") }}</p>
+{% endif %}
+
+{% if profile.email or profile.link_list or cv %}
+<div class="contact">
+  {% if profile.email %}
+  <p>{{ profile.contact }} <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+  {% endif %}
+  {% if profile.link_list or cv %}
+  <ul class="links">
+    {% if cv %}
+    <li><a class="link-box" href="{{ url_for('main.cv') }}">{{ icon('file-text', 16) }}CV</a></li>
+    {% endif %}
+    {% for link in profile.link_list %}
+    <li>
+      <a class="link-box" href="{{ link.url }}" target="_blank" rel="noopener">{{ icon(link.icon, 16) }}{{ link.label }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

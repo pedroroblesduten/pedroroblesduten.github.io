@@ -1,0 +1,50 @@
+# ════════════════════════════════════════════════════════════════════════
+#  PERFIL — textos da página inicial
+#
+#  Edite, salve e recarregue a página (F5): não precisa reiniciar o servidor.
+#  O campo "bio" aceita Markdown: **negrito**, *itálico*, [texto](https://...).
+#  Para esconder algo, apague a linha ou deixe o valor vazio ("").
+# ════════════════════════════════════════════════════════════════════════
+
+name: Your Name
+role: Ph.D. Candidate in Computer Science          # linha logo abaixo do nome
+affiliation: University Name
+affiliation_url: https://www.example.edu
+location: City, Country
+email: your.email@example.com
+
+bio: |
+  I am a machine learning researcher working on **deep learning**, with a focus on
+  representation learning, generative modeling and efficient neural architectures.
+  I am interested in building learning systems that are reliable, data-efficient
+  and grounded in solid theory.
+
+  I am currently a Ph.D. candidate at [University Name](https://www.example.edu),
+  advised by [Prof. Advisor Name](https://www.example.edu). Previously, I was a
+  research intern at Industry Research Lab, working on large-scale self-supervised learning.
+
+# Linha "Interests" abaixo da bio
+interests:
+  - Deep Learning
+  - Representation Learning
+  - Generative Models
+  - Efficient Transformers
+
+# Frase exibida antes do seu e-mail, no fim da página inicial
+contact: "Interested in collaborating? Reach me at"
+
+# Caixas com ícone no fim da página inicial, na ordem abaixo.
+# Com ícone próprio: scholar, github, linkedin, orcid. Outros nomes também
+# funcionam (ex.: website), com um ícone de link genérico.
+links:
+  scholar: https://scholar.google.com/
+  github: https://github.com/
+  linkedin: https://www.linkedin.com/
+
+# Variações do seu nome nas publicações (ficam em destaque na lista de autores)
+author_names:
+  - Your Name
+  - Y. Name
+
+# Descrição usada por buscadores e ao compartilhar o link
+description: Personal website of Your Name, a machine learning researcher working on deep learning.

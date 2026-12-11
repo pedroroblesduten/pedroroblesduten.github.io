@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros/publication.html" import publication with context %}
+
+{% block title %}Publications · {{ profile.name }}{% endblock %}
+{% block description %}Publications by {{ profile.name }}.{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Publications</h1>
+
+{% for year, pubs in groups %}
+<section class="group">
+  <h2 class="group__title">{{ year or "Other" }}</h2>
+  <ol class="pubs">
+    {% for pub in pubs %}
+    {{ publication(pub) }}
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<p class="empty">Coming soon.</p>
+{% endfor %}
+{% endblock %}
+
+{% block scripts %}<script src="{{ asset_url('js/site.js') }}" defer></script>{% endblock %}

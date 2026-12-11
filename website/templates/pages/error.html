@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<p class="page-kicker">Error {{ code }}</p>
+<h1 class="page-title">{{ title }}</h1>
+<p class="page-meta">{{ message }}</p>
+{% if detail %}<pre class="error-detail">{{ detail }}</pre>{% endif %}
+<p class="back"><a href="{{ url_for('main.home') }}">Back to home</a></p>
+{% endblock %}

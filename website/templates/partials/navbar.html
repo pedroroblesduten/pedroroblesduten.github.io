@@ -1,0 +1,18 @@
+<header class="nav">
+  <nav class="nav__links" aria-label="Main">
+    {% for item in nav_items %}
+    <a class="nav__link{% if item.active %} is-active{% endif %}" href="{{ item.url }}"
+       title="{{ item.label }}" aria-label="{{ item.label }}"
+       {%- if item.active %} aria-current="page"{% endif %}>
+      {{ icon(item.icon, 17) }}<span class="nav__label">{{ item.label }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  {# On the home page the photo is shown larger next to your name instead. #}
+  {% if request.endpoint != "main.home" %}
+  <a class="nav__photo" href="{{ url_for('main.home') }}" title="{{ profile.name }}">
+    <img src="{{ photo_url }}" alt="{{ profile.name }}" width="32" height="32" decoding="async">
+  </a>
+  {% endif %}
+</header>

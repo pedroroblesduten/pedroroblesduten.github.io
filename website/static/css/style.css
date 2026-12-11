@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Site stylesheet: one column, one typeface, black and white.
+   Change colors, font and width in the variables below.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #1c1c1f;
+  --muted: #62626a;
+  --faint: #7c7c84;
+  --line: #ebebee;
+  --underline: #c9c9cf;
+  --code-bg: #f6f6f7;
+
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --width: 680px;   /* width of the text column */
+  --gutter: 24px;   /* side padding on small screens */
+}
+
+/* --- Base --------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.7 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, ol, pre { margin: 0; }
+h1, h2, h3 { font-weight: 600; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+sup { font-size: 0.7em; line-height: 0; }
+[hidden] { display: none !important; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+a:hover { text-decoration-color: currentColor; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+::selection { background: #e4e4e8; }
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -40px;
+  padding: 6px 12px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  text-decoration: none;
+  z-index: 10;
+}
+.skip-link:focus { top: 12px; }
+
+/* --- Page layout -------------------------------------------------------- */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+main { flex: 1; padding: 56px 0 96px; }
+
+/* --- Top bar ------------------------------------------------------------ */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+}
+
+.nav__links { display: flex; align-items: center; gap: 24px; }
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.nav__link:hover,
+.nav__link.is-active { color: var(--text); }
+.nav__link .icon { flex: none; }
+
+.nav__photo { flex: none; border-radius: 50%; }
+.nav__photo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* --- Page titles -------------------------------------------------------- */
+
+.page-title {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.page-kicker { color: var(--faint); font-size: 14px; margin-bottom: 6px; }
+.page-meta { margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+.group { margin-top: 48px; }
+.group__title {
+  margin-bottom: 18px;
+  color: var(--faint);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty { margin-top: 24px; color: var(--muted); }
+
+/* --- Home --------------------------------------------------------------- */
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.intro__name {
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.intro__role { margin-top: 10px; }
+.intro__place { color: var(--muted); }
+.intro__place a { text-decoration-color: transparent; }
+.intro__place a:hover { text-decoration-color: currentColor; }
+
+.intro__photo {
+  flex: none;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--code-bg);
+}
+
+/* Markdown text: the home page bio and the posts. */
+.prose > * + * { margin-top: 1em; }
+.prose strong { font-weight: 600; }
+.prose > h2 { margin-top: 2em; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+.prose > h3 { margin-top: 1.6em; font-size: 17px; line-height: 1.4; }
+.prose > h2 + *,
+.prose > h3 + * { margin-top: 0.5em; }
+.prose ul,
+.prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.35em; }
+.prose li::marker { color: var(--faint); }
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+.prose code {
+  padding: 0.12em 0.35em;
+  background: var(--code-bg);
+  border-radius: 4px;
+  font: 0.875em var(--mono);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  border-radius: 6px;
+  font: 13px/1.6 var(--mono);
+}
+.prose pre code { padding: 0; background: none; font-size: inherit; }
+.prose img { margin-left: auto; margin-right: auto; border-radius: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prose th,
+.prose td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.prose .footnote { font-size: 14px; color: var(--muted); }
+
+.interests { margin-top: 28px; color: var(--muted); font-size: 15px; }
+.interests span { margin-right: 10px; color: var(--text); font-weight: 500; }
+
+.contact { margin-top: 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+.link-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.link-box:hover { border-color: var(--underline); background: var(--code-bg); }
+.link-box .icon { flex: none; color: var(--muted); }
+
+/* --- Publications ------------------------------------------------------- */
+
+.pub + .pub { margin-top: 28px; }
+
+.pub__title { font-size: 16px; font-weight: 500; line-height: 1.5; }
+.pub__title a { text-decoration-color: transparent; }
+.pub__title a:hover { text-decoration-color: currentColor; }
+
+.pub__authors,
+.pub__venue { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.pub__authors { margin-top: 3px; }
+.pub__authors .me { color: var(--text); font-weight: 500; }
+.pub__award { color: var(--text); }
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.pub__links a,
+.pub__links button { color: var(--faint); text-decoration: none; }
+.pub__links a:hover,
+.pub__links button:hover,
+.pub__links button[aria-expanded="true"] { color: var(--text); }
+
+.pub__abstract {
+  margin-top: 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.pub__bibtex { position: relative; margin-top: 12px; }
+.pub__bibtex pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  border-radius: 6px;
+  font: 12.5px/1.6 var(--mono);
+}
+.pub__bibtex button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--faint);
+  font-size: 12px;
+}
+.pub__bibtex button:hover { color: var(--text); }
+
+/* --- Paper a Day / Essays: lists -------------------------------------------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+}
+.entry + .entry { margin-top: 22px; }
+
+.entry__date {
+  padding-top: 1px;
+  color: var(--faint);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entry__title { font-size: 16px; font-weight: 500; line-height: 1.5; }
+.entry__title a { text-decoration-color: transparent; }
+.entry__title a:hover { text-decoration-color: currentColor; }
+
+.entry__meta { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.entry__summary { margin-top: 2px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* --- Paper a Day / Essays: single post -------------------------------------- */
+
+.post-back {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--faint);
+  font-size: 14px;
+  text-decoration: none;
+}
+.post-back:hover { color: var(--text); }
+
+.post__header { margin-bottom: 36px; }
+.post__header .page-title { font-size: 30px; }
+.post__link { margin-top: 20px; }
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.post-nav__link {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.post-nav__link span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 400;
+}
+.post-nav__link:hover { text-decoration: underline; text-decoration-color: var(--underline); }
+.post-nav__link--next { text-align: right; }
+
+/* --- CV ----------------------------------------------------------------- */
+
+.pdf {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  min-height: 560px;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--code-bg);
+}
+
+/* --- Footer, errors ----------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.alert {
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 1px solid #f0dcb8;
+  border-radius: 6px;
+  background: #fdf8ee;
+  font-size: 14px;
+}
+
+.alert pre,
+.error-detail {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  font: 12.5px/1.6 var(--mono);
+}
+.error-detail { margin-top: 24px; padding: 14px 16px; background: var(--code-bg); border-radius: 6px; }
+.back { margin-top: 32px; }
+
+/* --- Small screens ------------------------------------------------------ */
+
+@media (max-width: 600px) {
+  :root { --gutter: 20px; }
+  main { padding: 40px 0 72px; }
+
+  .nav { height: 64px; }
+  .nav__links { gap: 18px; }
+
+  .intro { align-items: flex-start; gap: 20px; margin-bottom: 32px; }
+  .intro__name { font-size: 26px; }
+  .intro__photo { width: 84px; height: 84px; }
+
+  .page-title,
+  .post__header .page-title { font-size: 24px; }
+
+  .entry { grid-template-columns: 52px 1fr; gap: 12px; }
+  .post-nav { gap: 16px; }
+
+  /* Phones rarely display embedded PDFs; the Open/Download links remain. */
+  .pdf { display: none; }
+}
+
+/* Not enough room for the labels: show only the icons. */
+@media (max-width: 540px) {
+  .nav__label { display: none; }
+  .nav__links { gap: 22px; }
+  .nav__link .icon { width: 19px; height: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

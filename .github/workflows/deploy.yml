@@ -1,0 +1,62 @@
+# Publishes the site on GitHub Pages at every push to the "main" branch.
+# GitHub runs build.py (which renders every page to static HTML) and uploads the result.
+# One-time setup on GitHub: Settings -> Pages -> Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # allows running it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history, used to restore the file dates below
+
+      # A fresh checkout gives every file today's date. Use the date of each file's last
+      # commit instead, so "Updated ..." on the CV page and in the footer stays accurate.
+      - name: Restore file dates from git history
+        run: |
+          git ls-files -z | while IFS= read -r -d '' file; do
+            touch -d "$(git log -1 --format=%cI -- "$file")" "$file"
+          done
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the static site
+        run: python build.py --url "${{ steps.pages.outputs.base_url }}"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

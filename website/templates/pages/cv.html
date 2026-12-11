@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}CV · {{ profile.name }}{% endblock %}
+{% block description %}Curriculum vitae of {{ profile.name }}.{% endblock %}
+
+{% block content %}
+<h1 class="page-title">CV</h1>
+
+{% if cv %}
+<p class="page-meta">
+  Updated {{ cv.updated | date_fmt('day') }}
+  · <a href="{{ cv.url }}" target="_blank" rel="noopener">Open</a>
+  · <a href="{{ cv.download_url }}" download>Download PDF</a>
+</p>
+<iframe class="pdf" src="{{ cv.url }}#toolbar=0&amp;navpanes=0&amp;view=FitH" title="Curriculum vitae (PDF)"></iframe>
+{% else %}
+<p class="empty">Coming soon.</p>
+{% endif %}
+{% endblock %}

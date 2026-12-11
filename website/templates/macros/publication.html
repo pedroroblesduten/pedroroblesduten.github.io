@@ -1,0 +1,36 @@
+{# One publication. Import "with context" (needs `profile` to highlight your name). #}
+{% macro publication(pub) %}
+<li class="pub" id="{{ pub.id }}">
+  <h3 class="pub__title">
+    {% if pub.primary_url %}
+    <a href="{{ pub.primary_url }}" target="_blank" rel="noopener">{{ pub.title }}</a>
+    {% else %}{{ pub.title }}{% endif %}
+  </h3>
+  <p class="pub__authors">{{ pub.authors | authors(profile.author_names) }}</p>
+  {% if pub.venue or pub.award or pub.note %}
+  <p class="pub__venue">
+    {{ pub.venue }}
+    {%- if pub.award %}{% if pub.venue %} · {% endif %}<span class="pub__award">{{ pub.award }}</span>{% endif %}
+    {%- if pub.note %}{% if pub.venue or pub.award %} · {% endif %}{{ pub.note }}{% endif %}
+  </p>
+  {% endif %}
+
+  <p class="pub__links">
+    {% for link in pub.links %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+    {% endfor %}
+    {% if pub.abstract %}
+    <button type="button" data-toggle="abs-{{ pub.id }}" aria-expanded="false" aria-controls="abs-{{ pub.id }}">Abstract</button>
+    {% endif %}
+    <button type="button" data-toggle="bib-{{ pub.id }}" aria-expanded="false" aria-controls="bib-{{ pub.id }}">BibTeX</button>
+  </p>
+
+  {% if pub.abstract %}
+  <p class="pub__abstract" id="abs-{{ pub.id }}" hidden>{{ pub.abstract }}</p>
+  {% endif %}
+  <div class="pub__bibtex" id="bib-{{ pub.id }}" hidden>
+    <pre><code>{{ pub.bibtex }}</code></pre>
+    <button type="button" data-copy>Copy</button>
+  </div>
+</li>
+{% endmacro %}

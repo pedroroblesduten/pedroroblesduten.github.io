@@ -1,0 +1,56 @@
+"""Favicon (generated from your initials), robots.txt and sitemap.xml."""
+from __future__ import annotations
+
+from flask import Blueprint, Response, redirect, url_for
+from markupsafe import escape
+
+from ..content import ContentError, get_posts, get_profile
+from .posts import SECTIONS
+
+bp = Blueprint("meta", __name__)
+
+_FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#1c1c1f"/>
+<text x="32" y="42" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+      font-weight="600" font-size="{size}" fill="#ffffff">{initials}</text>
+</svg>"""
+
+_PAGES = ("main.home", "main.publications", "main.cv")
+
+
+@bp.get("/favicon.svg")
+def favicon():
+    try:
+        initials = get_profile().initials
+    except ContentError:
+        initials = "·"
+    svg = _FAVICON.format(initials=escape(initials), size=30 if len(initials) > 1 else 36)
+    return Response(svg, mimetype="image/svg+xml")
+
+
+@bp.get("/favicon.ico")
+def favicon_ico():
+    return redirect(url_for("meta.favicon"))
+
+
+@bp.get("/robots.txt")
+def robots():
+    body = f"User-agent: *\nAllow: /\nSitemap: {url_for('meta.sitemap', _external=True)}\n"
+    return Response(body, mimetype="text/plain")
+
+
+@bp.get("/sitemap.xml")
+def sitemap():
+    locations = [url_for(endpoint, _external=True) for endpoint in _PAGES]
+    for section in SECTIONS:
+        locations.append(url_for(section.list_endpoint, _external=True))
+        locations += [
+            url_for(section.post_endpoint, slug=post.slug, _external=True)
+            for post in get_posts(section.folder)
+        ]
+    urls = "".join(f"<url><loc>{escape(loc)}</loc></url>" for loc in locations)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    )
+    return Response(xml, mimetype="application/xml")

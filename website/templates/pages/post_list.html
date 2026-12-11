@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ profile.name }}{% endblock %}
+{% block description %}{{ section.intro }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ section.title }}</h1>
+<p class="page-meta">{{ section.intro }}</p>
+
+{% for label, posts in groups %}
+<section class="group">
+  <h2 class="group__title">{{ label }}</h2>
+  <ol class="entries">
+    {% for post in posts %}
+    <li class="entry">
+      <time class="entry__date" datetime="{{ post.date.isoformat() }}">{{ post.date | date_fmt('short') }}</time>
+      <div>
+        <h3 class="entry__title"><a href="{{ url_for(section.post_endpoint, slug=post.slug) }}">{{ post.title }}</a></h3>
+        {% if post.authors or post.venue %}
+        <p class="entry__meta">{{ [post.authors_short, post.venue] | select | join(" · ") }}</p>
+        {% endif %}
+        {% if post.summary %}<p class="entry__summary">{{ post.summary }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<p class="empty">Coming soon.</p>
+{% endfor %}
+{% endblock %}

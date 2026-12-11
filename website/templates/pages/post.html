@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · {{ profile.name }}{% endblock %}
+{% block description %}{{ post.summary or section.title ~ " · " ~ profile.name }}{% endblock %}
+
+{% block content %}
+<a class="post-back" href="{{ url_for(section.list_endpoint) }}">&larr; {{ section.title }}</a>
+
+<article class="post">
+  <header class="post__header">
+    <p class="page-kicker"><time datetime="{{ post.date.isoformat() }}">{{ post.date | date_fmt('long') }}</time></p>
+    <h1 class="page-title">{{ post.title }}</h1>
+    {% if post.authors or post.venue %}
+    <p class="page-meta">{{ [post.authors_text, post.venue] | select | join(" · ") }}</p>
+    {% endif %}
+    {% if post.link %}
+    <p class="post__link">
+      <a class="link-box" href="{{ post.link }}" target="_blank" rel="noopener">{{ icon('arrow-up-right', 16) }}Read the paper</a>
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="prose">{{ post.body | markdown }}</div>
+</article>
+
+{% if older or newer %}
+<nav class="post-nav" aria-label="More from {{ section.title }}">
+  {% if older %}
+  <a class="post-nav__link" href="{{ url_for(section.post_endpoint, slug=older.slug) }}">
+    <span>&larr; Previous</span>{{ older.title }}
+  </a>
+  {% else %}<span></span>{% endif %}
+  {% if newer %}
+  <a class="post-nav__link post-nav__link--next" href="{{ url_for(section.post_endpoint, slug=newer.slug) }}">
+    <span>Next &rarr;</span>{{ newer.title }}
+  </a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

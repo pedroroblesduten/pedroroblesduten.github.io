@@ -1,0 +1,18 @@
+# Text files: let Git normalize line endings.
+* text=auto
+
+# Never touch the bytes of documents, images and other binary files.
+*.pdf   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.ppt   binary
+*.pptx  binary
+*.doc   binary
+*.docx  binary
+*.zip   binary
+*.mp4   binary
