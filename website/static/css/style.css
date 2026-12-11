@@ -61,7 +61,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Always show the scrollbar, so the column does not shift sideways
+     between short pages (no scrollbar) and long ones. */
+  overflow-y: scroll;
+}
 
 body {
   margin: 0;
