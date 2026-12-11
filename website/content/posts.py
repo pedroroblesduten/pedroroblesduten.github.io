@@ -24,7 +24,7 @@ _FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", r
 _DATE_PREFIX = re.compile(r"^(\d{4}-\d{2}-\d{2})[-_ ]*")
 _H1 = re.compile(r"\A\s*#\s+(.+?)\s*#*\s*(?:\r?\n|\Z)")
 
-_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+MONTHS = ("January", "February", "March", "April", "May", "June", "July",
            "August", "September", "October", "November", "December")
 
 
@@ -139,6 +139,14 @@ def group_posts(posts: list[Post], by: str = "month") -> list[tuple[str, list[Po
     """Group posts under headings such as "December 2026" (``by="month"``) or "2026"."""
     groups: dict[str, list[Post]] = {}
     for post in posts:
-        label = f"{_MONTHS[post.date.month - 1]} {post.date.year}" if by == "month" else str(post.date.year)
+        label = f"{MONTHS[post.date.month - 1]} {post.date.year}" if by == "month" else str(post.date.year)
         groups.setdefault(label, []).append(post)
     return list(groups.items())
+
+
+def posts_by_month(posts: list[Post]) -> dict[tuple[int, int], list[Post]]:
+    """Posts keyed by ``(year, month)``. Given posts newest first, the newest month comes first."""
+    months: dict[tuple[int, int], list[Post]] = {}
+    for post in posts:
+        months.setdefault((post.date.year, post.date.month), []).append(post)
+    return months

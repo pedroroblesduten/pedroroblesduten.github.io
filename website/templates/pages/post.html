@@ -4,7 +4,7 @@
 {% block description %}{{ post.summary or section.title ~ " · " ~ profile.name }}{% endblock %}
 
 {% block content %}
-<a class="post-back" href="{{ url_for(section.list_endpoint) }}">&larr; {{ section.title }}</a>
+<a class="post-back" href="{{ back_url }}">&larr; {{ section.title }}</a>
 
 <article class="post">
   <header class="post__header">

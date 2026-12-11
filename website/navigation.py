@@ -24,6 +24,6 @@ class NavItem:
 NAV_ITEMS = (
     NavItem("Home", "home", ("main.home",)),
     NavItem("Publications", "book-open", ("main.publications",)),
-    NavItem("Paper a Day", "calendar-days", ("posts.paper_a_day", "posts.paper")),
+    NavItem("Paper a Day", "calendar-days", ("posts.paper_a_day", "posts.paper_month", "posts.paper")),
     NavItem("Essays", "pen-line", ("posts.essays", "posts.essay")),
 )
